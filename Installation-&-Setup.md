@@ -442,7 +442,6 @@ npm run lint
 **Solution**:
 - This is expected for unsigned builds
 - Click "More info" then "Run anyway"
-- For production, code signing certificates are required (see [PRODUCTION_READINESS.md](../PRODUCTION_READINESS.md))
 
 ---
 
@@ -460,7 +459,6 @@ npm run lint
 - DevTools are disabled
 - Code is minified and optimized
 - Source maps are excluded
-- Code signing recommended (see [PRODUCTION_READINESS.md](../PRODUCTION_READINESS.md))
 
 ---
 
@@ -479,7 +477,6 @@ After installation:
 
 - **[Getting Started](Getting-Started)** - Your first steps with The Vault
 - **[Development Guide](Development)** - Development setup and workflow
-- **[Production Readiness](../PRODUCTION_READINESS.md)** - Production deployment requirements
 - **[Contributing Guidelines](../CONTRIBUTING.md)** - How to contribute to the project
 - **[GitHub Releases](https://github.com/BridgewareDynamics/Vault/releases)** - All release versions
 
