@@ -249,7 +249,6 @@ This wiki is organized into comprehensive sections to help you master The Vault:
 - **[CHANGELOG.md](../CHANGELOG.md)** - Version history and release notes
 - **[LICENSE](../LICENSE)** - License terms and conditions
 - **[CONTRIBUTING.md](../CONTRIBUTING.md)** - Contribution guidelines
-- **[PRODUCTION_READINESS.md](../PRODUCTION_READINESS.md)** - Production deployment guide
 
 ### Support & Community
 - **Issues**: Report bugs and request features on GitHub
