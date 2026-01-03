@@ -62,13 +62,14 @@ For complete release notes, see the [GitHub Release Page](https://github.com/Bri
 
 1. **Download the Installer**
    - Visit the [GitHub Releases](https://github.com/BridgewareDynamics/Vault/releases) page
-   - Download the latest Windows installer: `Vault Setup X.X.X.exe`
+   - Download the latest Windows installer: `Vault Setup 1.0.0.exe`
    - The installer is an NSIS (Nullsoft Scriptable Install System) package
 
 2. **Run the Installer**
    - Locate the downloaded `.exe` file
    - Right-click and select "Run as administrator" (recommended)
-   - If Windows Defender SmartScreen appears, click "More info" then "Run anyway" (for unsigned builds)
+   - If Windows Defender SmartScreen appears, click "More info" then "Run anyway" (for unsigned builds, the windows defender message will 
+     always appear. This is normal and not unusual, we are attempting to secure funds for a windows license. )
 
 3. **Installation Wizard**
    - **Welcome Screen**: Click "Next" to begin
