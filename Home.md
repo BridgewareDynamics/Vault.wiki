@@ -9,7 +9,7 @@
 **The Vault** is a powerful, enterprise-grade desktop application engineered for researchers, investigators, legal professionals, and knowledge workers who demand systematic organization, extraction, and management of PDF documents and research materials. Built with cutting-edge technologies including Electron, React, and TypeScript, The Vault provides a sophisticated, intuitive interface that transforms how you handle document workflows.
 
 ### Current Version
-**Version**: 1.0.0-prerelease.4
+**Version**: [1.0.0-prerelease.4](https://github.com/BridgewareDynamics/Vault/releases/tag/Vault-1.0.0-Prerelease-.4)
 
 ### Core Philosophy
 The Vault is designed around the principle that research organization should be **powerful yet intuitive**, **flexible yet structured**, and **comprehensive yet efficient**. Every feature has been crafted with the professional researcher in mind, balancing advanced capabilities with user-friendly workflows.
@@ -19,9 +19,9 @@ The Vault is designed around the principle that research organization should be 
 ## 🚀 Quick Start Navigation
 
 ### For New Users
-- **[Getting Started Guide](Getting-Started)** - Your first steps with The Vault
+- **[Getting Started Guide](#getting-started-with-the-vault)** - Your first steps with The Vault
 - **[Installation & Setup](Installation-Setup)** - Complete setup instructions
-- **[Basic Usage Guide](Basic-Usage)** - Learn the fundamentals
+- **[Basic Usage Guide](#your-first-steps)** - Learn the fundamentals
 
 ### For Power Users
 - **[Advanced Features](Advanced-Features)** - Master the advanced capabilities
@@ -69,6 +69,22 @@ A sophisticated case-based filing system designed for professional research work
 - **Advanced Search**: Real-time search across case names and file names with tag filtering
 - **Hierarchical Navigation**: Navigate through nested folders with intuitive breadcrumb navigation
 - **Extraction Folders**: Automatically organize PDF extractions within case folders
+
+### 🔍 PDF Security & Redaction Audit
+Comprehensive PDF security analysis and redaction risk detection:
+
+- **Overlay Redaction Detection**: Identifies potential insecure "overlay" redactions where black rectangles may have been drawn over text without removing underlying content
+- **Advanced Security Auditing**: Comprehensive 12-point security analysis including:
+  - Metadata analysis and hidden information detection
+  - Embedded attachments and file structure analysis
+  - Annotations, comments, and form fields
+  - JavaScript and action detection
+  - Digital signature verification
+  - Incremental updates detection
+  - Layer and thumbnail analysis
+- **Risk Scoring**: Automated risk assessment with detailed scoring system
+- **Report Generation**: Professional PDF audit reports with visual annotations
+- **Detached Window Support**: Run audits in separate windows for multi-tasking
 
 ### 🖼️ Advanced File Viewing & Management
 
@@ -149,8 +165,10 @@ A full-featured rich text editor built on the Lexical framework:
 #### Frontend Technologies
 - **React 18.2**: Modern UI library with hooks and functional components
 - **TypeScript 5.3**: Type-safe development with strict type checking
-- **TailwindCSS**: Utility-first CSS framework for rapid UI development
-- **Framer Motion**: Production-ready animation library for React
+- **TailwindCSS 3.4**: Utility-first CSS framework for rapid UI development
+- **Framer Motion 10.16**: Production-ready animation library for React
+- **Lexical 0.19**: Rich text editing framework for Word Editor
+- **Lucide React 0.303**: Modern icon library
 
 #### Backend Technologies
 - **Electron 28.1**: Cross-platform desktop application framework
@@ -159,6 +177,7 @@ A full-featured rich text editor built on the Lexical framework:
 #### Processing Libraries
 - **PDF.js 3.11.174**: Mozilla's industry-leading PDF rendering library
 - **Sharp 0.33.2**: High-performance image processing library
+- **PyMuPDF (fitz)**: Python library for advanced PDF security auditing
 
 #### Development Tools
 - **Vitest 1.1.0**: Fast unit test framework with excellent DX
@@ -200,6 +219,7 @@ This wiki is organized into comprehensive sections to help you master The Vault:
 ### User Guides
 - **PDF Extraction Guide** - Master PDF extraction workflows
 - **Vault Organization Guide** - Organize your research effectively
+- **PDF Security Audit Guide** - Use the PDF audit system
 - **Bookmark System Guide** - Leverage the bookmark system
 - **Word Editor Guide** - Use the rich text editor
 - **Keyboard Shortcuts Reference** - Complete keyboard reference
@@ -222,22 +242,22 @@ This wiki is organized into comprehensive sections to help you master The Vault:
 ## 🎓 Learning Path
 
 ### Beginner Path
-1. Start with the **[Getting Started Guide](Getting-Started)**
-2. Follow the **[Basic Usage Guide](Basic-Usage)**
-3. Learn **[PDF Extraction](PDF-Extraction-Guide)**
-4. Explore **[Vault Organization](Vault-Organization-Guide)**
+1. Start with the **Getting Started Guide** (below)
+2. Follow the **Basic Usage Guide**
+3. Learn **PDF Extraction**
+4. Explore **Vault Organization**
 
 ### Intermediate Path
-1. Master **[Bookmark System](Bookmark-System-Guide)**
-2. Learn **[Word Editor](Word-Editor-Guide)**
-3. Study **[Keyboard Shortcuts](Keyboard-Shortcuts)**
-4. Review **[Best Practices](Best-Practices)**
+1. Master **Bookmark System**
+2. Learn **Word Editor**
+3. Study **Keyboard Shortcuts**
+4. Review **Best Practices**
 
 ### Advanced Path
-1. Explore **[Advanced Features](Advanced-Features)**
-2. Optimize with **[Workflow Optimization](Workflow-Optimization)**
-3. Study **[Architecture Overview](Architecture)**
-4. Contribute with **[Contributing Guidelines](Contributing)**
+1. Explore **Advanced Features**
+2. Optimize with **Workflow Optimization**
+3. Study **Architecture Overview**
+4. Contribute with **Contributing Guidelines**
 
 ---
 
@@ -245,6 +265,7 @@ This wiki is organized into comprehensive sections to help you master The Vault:
 
 ### Essential Resources
 - **[Main Repository](https://github.com/BridgewareDynamics/Vault)** - Source code and issues
+- **[Latest Release](https://github.com/BridgewareDynamics/Vault/releases/tag/Vault-1.0.0-Prerelease-.4)** - Current version download
 - **[README.md](../README.md)** - Project overview and documentation
 - **[CHANGELOG.md](../CHANGELOG.md)** - Version history and release notes
 - **[LICENSE](../LICENSE)** - License terms and conditions
@@ -260,7 +281,7 @@ This wiki is organized into comprehensive sections to help you master The Vault:
 ## 📊 Project Status
 
 ### Current Release
-**Version**: 1.0.0-prerelease.4
+**Version**: [1.0.0-prerelease.4](https://github.com/BridgewareDynamics/Vault/releases/tag/Vault-1.0.0-Prerelease-.4)
 
 ### Release Status
 This is a **prerelease version**. Features and APIs may change before the stable 1.0.0 release.
@@ -268,6 +289,7 @@ This is a **prerelease version**. Features and APIs may change before the stable
 ### Recent Updates
 - ✅ Comprehensive bookmark management system
 - ✅ Full-featured word editor with Lexical framework
+- ✅ PDF Security & Redaction Audit system
 - ✅ Category tagging system for cases and files
 - ✅ Advanced image viewer with zoom controls
 - ✅ Video thumbnail generation
@@ -322,6 +344,8 @@ The Vault is built on the shoulders of giants:
 - **Vitest** - Fast unit test framework
 - **Testing Library** - Simple and complete testing utilities
 - **Sharp** - High-performance image processing (Apache 2.0)
+- **Lexical** - Rich text editing framework
+- **PyMuPDF** - Advanced PDF processing for security audits
 
 ---
 
