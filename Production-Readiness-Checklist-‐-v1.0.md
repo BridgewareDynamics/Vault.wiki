@@ -8,7 +8,6 @@ For complete production readiness documentation, including detailed checklists, 
 
 ## 🔗 Quick Links
 
-- **[Production Readiness Documentation](Production-Readiness)** - Complete production deployment guide
 - **[Installation & Setup](Installation-Setup)** - Installation instructions
 - **[Development Guide](Development)** - Development environment setup
 - **[Contributing Guidelines](Contributing)** - How to contribute
