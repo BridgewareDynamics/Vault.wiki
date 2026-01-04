@@ -1,5 +1,3 @@
-# Production Readiness Checklist - v1.0
-
 This document tracks the implementation of all critical blockers for v1.0 release.
 
 ## ✅ Completed Items
