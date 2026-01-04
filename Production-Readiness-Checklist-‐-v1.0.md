@@ -2,8 +2,6 @@
 
 This guide covers the requirements and steps needed to prepare The Vault for production deployment. Before releasing The Vault to end users, certain configurations and certificates are required to ensure a professional, secure, and user-friendly experience.
 
-For complete production readiness documentation, including detailed checklists, code signing requirements, release processes, and testing procedures, please refer to the **[Production Readiness Documentation](Production-Readiness)**.
-
 ---
 
 ## 📝 Key Topics Covered in Production Readiness
