@@ -6,14 +6,6 @@ For complete production readiness documentation, including detailed checklists, 
 
 ---
 
-## 🔗 Quick Links
-
-- **[Installation & Setup](Installation-Setup)** - Installation instructions
-- **[Development Guide](Development)** - Development environment setup
-- **[Contributing Guidelines](Contributing)** - How to contribute
-
----
-
 ## 📝 Key Topics Covered in Production Readiness
 
 The Production Readiness documentation includes:
