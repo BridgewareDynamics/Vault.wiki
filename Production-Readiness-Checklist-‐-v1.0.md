@@ -1,3 +1,35 @@
+## 📋 Overview
+
+This guide covers the requirements and steps needed to prepare The Vault for production deployment. Before releasing The Vault to end users, certain configurations and certificates are required to ensure a professional, secure, and user-friendly experience.
+
+For complete production readiness documentation, including detailed checklists, code signing requirements, release processes, and testing procedures, please refer to the **[Production Readiness Documentation](Production-Readiness)**.
+
+---
+
+## 🔗 Quick Links
+
+- **[Production Readiness Documentation](Production-Readiness)** - Complete production deployment guide
+- **[Installation & Setup](Installation-Setup)** - Installation instructions
+- **[Development Guide](Development)** - Development environment setup
+- **[Contributing Guidelines](Contributing)** - How to contribute
+
+---
+
+## 📝 Key Topics Covered in Production Readiness
+
+The Production Readiness documentation includes:
+
+- ✅ **Completed Production Features** - All implemented production-ready features
+- 🔧 **Required Actions** - Code signing certificates and application icons
+- 🧪 **Production Testing Checklist** - Comprehensive testing requirements
+- 🚀 **Release Process** - Three-tier branch structure and release workflow
+- 🔐 **Security Configuration** - Code signing setup and GitHub Secrets
+- 📝 **Production Notes** - Important notes about logging, error handling, and CSP
+
+---
+
+**For detailed information, see [Production Readiness](Production-Readiness)**
+
 This document tracks the implementation of all critical blockers for v1.0 release.
 
 ## ✅ Completed Items
