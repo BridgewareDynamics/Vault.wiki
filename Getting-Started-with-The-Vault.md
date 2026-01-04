@@ -544,3 +544,349 @@ Now that you're up and running:
 **Welcome to The Vault!** You're now ready to organize your research professionally. If you have questions or need help, refer to the other wiki pages or open an issue on GitHub.
 
 *Happy researching!*
+
+---
+
+---
+
+# Production Readiness Guide
+
+**Preparing The Vault for Production Deployment**
+
+---
+
+## 📋 Overview
+
+This guide covers the requirements and steps needed to prepare The Vault for production deployment. Before releasing The Vault to end users, certain configurations and certificates are required to ensure a professional, secure, and user-friendly experience.
+
+---
+
+## ✅ Completed Production Features
+
+### Phase 1: Logging Infrastructure
+- ✅ Installed `electron-log` package
+- ✅ Created centralized logger utility (`electron/utils/logger.ts`)
+- ✅ Replaced all `console.log/error/warn` calls with logger calls
+- ✅ Logger automatically writes to user data directory in production
+- ✅ Logger uses console in development mode
+
+### Phase 2: Security Hardening
+- ✅ Enabled `webSecurity: true` explicitly in webPreferences
+- ✅ Added Content Security Policy (CSP) meta tag to `index.html`
+- ✅ Verified DevTools only opens in development mode
+- ✅ Verified `contextIsolation: true` and `nodeIntegration: false` are set
+
+### Phase 3: Crash Reporting & Error Handling
+- ✅ Initialized Electron `crashReporter` before app ready (production only)
+- ✅ Added `process.on('uncaughtException')` handler in main process
+- ✅ Added `process.on('unhandledRejection')` handler in main process
+- ✅ Added renderer process crash handlers
+- ✅ Added window error handlers in renderer process
+- ✅ All crashes and errors are logged via electron-log
+
+### Phase 4: Code Signing & Build Configuration
+- ✅ Added code signing configuration to `electron-builder.json`
+- ✅ Created Windows signing script (`build/win-sign.js`) with graceful fallback
+- ✅ Created macOS entitlements file (`build/entitlements.mac.plist`)
+- ✅ Created `build/` directory structure
+- ✅ Added icon configuration (Windows: `build/icon.ico`, macOS: `build/icon.icns`, Linux: `build/icon.png`)
+- ✅ Added icon generation instructions (`build/ICONS_README.md`)
+- ✅ Signing gracefully skips if certificates are not available
+
+### Phase 5: CI/CD Pipeline
+- ✅ Created GitHub Actions workflow (`.github/workflows/build.yml`)
+- ✅ Configured multi-platform builds (Windows, macOS, Linux)
+- ✅ Configured code signing with GitHub Secrets
+- ✅ Configured artifact uploads
+- ✅ Configured automatic releases on version tags
+- ✅ Added manual workflow dispatch option
+
+### Phase 6: Console.log Audit
+- ✅ Comprehensive audit of all console.log/info/warn/error/debug statements
+- ✅ Verified all production code uses logger utilities
+- ✅ Confirmed console statements only exist in logger implementations, test files, and build scripts
+- ✅ No console.log statements found in production source code
+
+---
+
+## 🔧 Required Actions Before Production Release
+
+### Code Signing Certificates
+
+Code signing is **optional** but **highly recommended** for production releases. Unsigned installers may trigger security warnings on Windows and macOS.
+
+#### Windows Code Signing
+
+1. **Obtain a Code Signing Certificate**
+   - Purchase from a trusted Certificate Authority (CA)
+   - Recommended providers: DigiCert, Sectigo, GlobalSign
+   - Export certificate as PFX file format
+
+2. **Configure GitHub Secrets**
+   - Go to repository Settings → Secrets and variables → Actions
+   - Add the following secrets:
+     - `WIN_CERTIFICATE_FILE`: Base64 encoded PFX certificate file
+     - `WIN_CERTIFICATE_PASSWORD`: Password for the certificate
+
+3. **Certificate Requirements**
+   - Must be from a trusted CA (not self-signed)
+   - Valid for code signing purposes
+   - PFX format with private key included
+
+#### macOS Code Signing
+
+1. **Apple Developer Account Required**
+   - Enroll in Apple Developer Program ($99/year)
+   - Create Developer ID Application signing identity
+   - Generate app-specific password from appleid.apple.com
+
+2. **Configure GitHub Secrets**
+   - `APPLE_IDENTITY`: Apple Developer identity (e.g., "Developer ID Application: Your Name")
+   - `APPLE_ID`: Apple ID email address
+   - `APPLE_APP_SPECIFIC_PASSWORD`: App-specific password from appleid.apple.com
+   - `APPLE_TEAM_ID`: Apple Developer Team ID
+
+3. **Entitlements**
+   - Entitlements file already configured: `build/entitlements.mac.plist`
+   - May need adjustment based on app capabilities
+
+### Application Icons
+
+Platform-specific icons are required for professional appearance:
+
+1. **Create Source Icon**
+   - High-resolution source icon (1024x1024 PNG recommended)
+   - Should be square with transparent or solid background
+   - Professional design matching application branding
+
+2. **Generate Platform-Specific Icons**
+   - **Windows**: `build/icon.ico` (multi-resolution ICO format)
+   - **macOS**: `build/icon.icns` (ICNS format)
+   - **Linux**: `build/icon.png` (512x512 or larger PNG)
+
+3. **Icon Generation**
+   - Use the provided script: `npm run generate:icon`
+   - Or follow instructions in `build/ICONS_README.md`
+   - Icons are embedded during the build process
+
+---
+
+## 🧪 Production Testing Checklist
+
+Before releasing to production, complete the following tests:
+
+### Logging Tests
+- [ ] Test logging in development mode (should use console)
+- [ ] Test logging in production build (should write to file)
+- [ ] Verify log files are created in correct location:
+  - **Windows**: `%USERPROFILE%\AppData\Roaming\pdftract\logs\`
+  - **macOS**: `~/Library/Logs/pdftract/`
+  - **Linux**: `~/.config/pdftract/logs/`
+
+### Security Tests
+- [ ] Verify DevTools is disabled in production builds
+- [ ] Test CSP doesn't break existing functionality
+- [ ] Verify crash reporting captures errors correctly
+- [ ] Test uncaught exception handlers don't crash app
+- [ ] Verify path validation prevents directory traversal
+
+### Build Tests
+- [ ] Test code signing works (or gracefully skips if certs unavailable)
+- [ ] Test CI/CD workflow builds successfully
+- [ ] Test installer creation on all platforms
+- [ ] Verify installers install and launch correctly
+- [ ] Test application functionality in production build
+
+### Platform-Specific Tests
+
+**Windows**:
+- [ ] Installer runs without errors
+- [ ] Application launches correctly
+- [ ] No Windows Defender false positives (if signed)
+- [ ] Shortcuts created correctly
+- [ ] Uninstaller works properly
+
+**macOS** (when supported):
+- [ ] DMG mounts and installs correctly
+- [ ] Gatekeeper accepts signed builds
+- [ ] Application launches from Applications folder
+- [ ] No security warnings (if signed)
+
+**Linux** (when supported):
+- [ ] AppImage is executable
+- [ ] FUSE is available (if required)
+- [ ] Application launches correctly
+- [ ] Desktop integration works
+
+---
+
+## 🚀 Release Process
+
+The repository uses a three-tier branch structure for managing releases:
+
+### Branch Structure
+
+- **dev**: Development branch (feature branches merge here)
+- **prerelease**: Pre-production staging (merged from dev when ready for testing)
+- **main**: Production releases (merged from prerelease when ready for release)
+
+### Branch Protection
+
+Pull requests are **required** to merge between branches:
+- `dev` → `prerelease` (PR required)
+- `prerelease` → `main` (PR required)
+
+Direct pushes to `prerelease` and `main` branches are not permitted.
+
+### Creating a Release
+
+#### Step 1: Promote from dev to prerelease
+
+1. **Create a Pull Request**
+   - Source: `dev` branch
+   - Target: `prerelease` branch
+   - Include comprehensive PR description
+   - Ensure all tests pass
+
+2. **Review and Merge**
+   - Code review by maintainers
+   - All CI checks must pass
+   - Merge PR (required by branch protection)
+
+#### Step 2: Promote from prerelease to main
+
+1. **Create a Pull Request**
+   - Source: `prerelease` branch
+   - Target: `main` branch
+   - Include release notes
+   - Verify production readiness
+
+2. **Review and Merge**
+   - Final code review
+   - Production readiness verification
+   - Merge PR (required by branch protection)
+
+#### Step 3: Create Release Tag
+
+1. **Update Version**
+   - Update version in `package.json`
+   - Format: `1.0.0-prerelease.X` for prereleases, `1.0.0` for stable releases
+
+2. **Create Git Tag**
+   ```bash
+   # For prerelease (tag from prerelease branch)
+   git checkout prerelease
+   git tag v1.0.0-prerelease.X
+   git push origin v1.0.0-prerelease.X
+   
+   # For stable release (tag from main branch)
+   git checkout main
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+3. **Automatic Build Process**
+   - GitHub Actions automatically:
+     - Builds installers for all platforms
+     - Signs installers (if certificates configured)
+     - Creates a GitHub Release
+     - Uploads artifacts
+
+### Manual Workflow Trigger
+
+If you need to trigger a build manually:
+
+1. Go to **Actions** → **Build and Release** → **Run workflow**
+2. Select platform (Windows, macOS, or Linux)
+3. Click **Run workflow**
+
+---
+
+## 🔐 Security Configuration
+
+### Environment Variables for Code Signing
+
+**Windows**:
+- `WIN_CERTIFICATE_FILE`: Path to PFX certificate file
+- `WIN_CERTIFICATE_PASSWORD`: Password for the certificate
+
+**macOS**:
+- `APPLE_IDENTITY`: Apple Developer identity
+- `APPLE_ID`: Apple ID email
+- `APPLE_APP_SPECIFIC_PASSWORD`: App-specific password
+- `APPLE_TEAM_ID`: Apple Developer Team ID
+
+### GitHub Secrets Setup
+
+1. Navigate to repository **Settings** → **Secrets and variables** → **Actions**
+2. Add the following secrets:
+   - `WIN_CERTIFICATE_FILE` (base64 encoded PFX file)
+   - `WIN_CERTIFICATE_PASSWORD`
+   - `APPLE_IDENTITY`
+   - `APPLE_ID`
+   - `APPLE_APP_SPECIFIC_PASSWORD`
+   - `APPLE_TEAM_ID`
+
+---
+
+## 📝 Production Notes
+
+### Code Signing
+
+- **Optional but Recommended**: Code signing is optional - builds will succeed without certificates
+- **Unsigned Builds**: Unsigned installers may trigger security warnings on Windows/macOS
+- **Graceful Fallback**: Build process gracefully skips signing if certificates are not available
+
+### Logging
+
+- **Development**: Logs appear in the console
+- **Production**: Logs are written to platform-specific directories:
+  - **Windows**: `%USERPROFILE%\AppData\Roaming\pdftract\logs\`
+  - **macOS**: `~/Library/Logs/pdftract/`
+  - **Linux**: `~/.config/pdftract/logs/`
+
+### Error Handling
+
+- **Non-Blocking**: All error handlers are non-blocking - they log errors but don't crash the app
+- **Crash Reporting**: Electron crash reporter initialized for production builds
+- **User-Friendly**: Errors are logged with context for debugging
+
+### Content Security Policy
+
+- **CSP Enabled**: Content Security Policy is configured to allow necessary sources for Electron app functionality
+- **Security**: CSP helps prevent XSS attacks and unauthorized script execution
+
+---
+
+## 🔄 Future: Enabling Code Signing
+
+If you need to enable code signing in the future:
+
+1. **Obtain Certificates**: Follow the certificate requirements above
+2. **Configure Secrets**: Add certificates to GitHub Secrets
+3. **Update Build Script**: Remove or comment out cache clearing in `scripts/electron-build.mjs` (if needed)
+4. **Set Signing Identity**: Update `electron-builder.json` with signing identity
+5. **Test Build**: Verify signing works in CI/CD pipeline
+
+---
+
+## 📚 Related Documentation
+
+- **[Installation & Setup](Installation-Setup)** - Installation instructions
+- **[Development Guide](Development)** - Development environment setup
+- **[Contributing Guidelines](Contributing)** - How to contribute
+- **[GitHub Actions Workflow](../.github/workflows/build.yml)** - CI/CD configuration
+
+---
+
+## 💡 Production Tips
+
+1. **Test Thoroughly**: Always test production builds before release
+2. **Monitor Logs**: Check log files for any issues after deployment
+3. **User Feedback**: Collect user feedback to identify production issues
+4. **Version Management**: Use semantic versioning consistently
+5. **Release Notes**: Always include comprehensive release notes
+
+---
+
+**Ready for Production?** Ensure all checklist items are completed and all tests pass before releasing to end users.
